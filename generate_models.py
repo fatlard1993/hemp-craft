@@ -863,9 +863,14 @@ def hempcrete_parts(name):
 def hempcrete_models(name):
     texture = "%s:block/%s" % (NAMESPACE, name)
 
-    def model_of(elements):
-        return {"parent": "minecraft:block/block", "textures": {"face": texture, "particle": texture},
-                "elements": elements}
+    def shape(path, elements):
+        """Every colour is the same shapes in its own texture: the shape is written once, as a
+        hempcrete_ model with no texture of its own, and each colour's model names it as its parent
+        and gives it the colour."""
+        part = path[len("models/block/%s_" % name):-len(".json")]
+        write("models/block/hempcrete_%s.json" % part,
+              {"parent": "minecraft:block/block", "textures": {"particle": "#face"}, "elements": elements})
+        write(path, {"parent": "%s:block/hempcrete_%s" % (NAMESPACE, part), "textures": {"face": texture}})
 
     def faces(*sides, cull=()):
         out = {}
@@ -877,42 +882,42 @@ def hempcrete_models(name):
 
     every = ("north", "east", "south", "west", "up", "down")
     post = {"from": [6, 0, 6], "to": [10, 16, 10], "faces": faces(*every, cull=("up", "down"))}
-    write("models/block/%s_post_diagonal.json" % name, model_of([dict(
+    shape("models/block/%s_post_diagonal.json" % name, [dict(
         post, rotation={"origin": [8, 8, 8], "x": 0, "y": 45, "z": 0},
-        faces=faces(*every))]))
+        faces=faces(*every))])
     # The post in quarters, the north-east one turned for the rest, so a quarter that would stand
     # proud of a corner arm can be left out (see hempcrete_parts).
-    write("models/block/%s_post_quarter.json" % name, model_of([
-        {"from": [8, 0, 6], "to": [10, 16, 8], "faces": faces(*every, cull=("up", "down"))}]))
+    shape("models/block/%s_post_quarter.json" % name, [
+        {"from": [8, 0, 6], "to": [10, 16, 8], "faces": faces(*every, cull=("up", "down"))}])
     # An arm runs MITRE past the middle, and a corner arm as far back, so where a side arm bends
     # into a corner arm their outer faces meet in a point and the joint has no step.
-    write("models/block/%s_side.json" % name, model_of([
+    shape("models/block/%s_side.json" % name, [
         {"from": [6, 0, 0], "to": [10, 16, r(8 + MITRE)],
-         "faces": faces("north", "east", "west", "up", "down", cull=("north", "up", "down"))}]))
+         "faces": faces("north", "east", "west", "up", "down", cull=("north", "up", "down"))}])
     # On past the edge to meet the post of a wall or fence beside it, which stands 6 pixels in. Its
     # faces are given the uv they would take in the neighbour's block.
-    write("models/block/%s_reach.json" % name, model_of([
+    shape("models/block/%s_reach.json" % name, [
         {"from": [6, 0, -6], "to": [10, 16, 0],
          "faces": {"east": {"uv": [0, 0, 6, 16], "texture": "#face"},
                    "west": {"uv": [10, 0, 16, 16], "texture": "#face"},
                    "up": {"uv": [6, 10, 10, 16], "texture": "#face", "cullface": "up"},
-                   "down": {"uv": [6, 0, 10, 6], "texture": "#face", "cullface": "down"}}}]))
+                   "down": {"uv": [6, 0, 10, 6], "texture": "#face", "cullface": "down"}}}])
     # Turned, an element's faces can't take their uv from where they sit, so it is given: the
     # long sides put the face's seam at the corner, where the next piece's arm meets this one. The
     # long arm is the one that runs back past the middle, for when no arm carries on opposite it:
     # two that did would overlap face on face and flicker.
     for model, back in (("diagonal", 0), ("diagonal_long", MITRE)):
         length = r(DIAGONAL + back)
-        write("models/block/%s_%s.json" % (name, model), model_of([
+        shape("models/block/%s_%s.json" % (name, model), [
             {"from": [6, 0, r(8 - DIAGONAL)], "to": [10, 16, r(8 + back)],
              "rotation": {"origin": [8, 8, 8], "x": 0, "y": -45, "z": 0},
              "faces": {"north": {"uv": [6, 0, 10, 16], "texture": "#face"},
                        "west": {"uv": [0, 0, length, 16], "texture": "#face"},
                        "east": {"uv": [r(16 - length), 0, 16, 16], "texture": "#face"},
                        "up": {"uv": [6, 0, 10, length], "texture": "#face"},
-                       "down": {"uv": [6, 0, 10, length], "texture": "#face"}}}]))
-    write("models/block/%s_inventory.json" % name, model_of([
-        {"from": [0, 0, 6], "to": [16, 16, 10], "faces": faces(*every)}]))
+                       "down": {"uv": [6, 0, 10, length], "texture": "#face"}}}])
+    shape("models/block/%s_inventory.json" % name, [
+        {"from": [0, 0, 6], "to": [16, 16, 10], "faces": faces(*every)}])
     parts = hempcrete_parts(name)
     write("blockstates/%s.json" % name, {"multipart": parts})
     write("items/%s.json" % name,
