@@ -58,6 +58,16 @@ stems in one go so both take the same variant; an untrimmed crop's two blocks sh
 genome for the same reason. Their stems are laid out per strain and variant in `LANKY` and
 `lanky_layout` in the model script.
 
+The parts are cut where the look changes on its own clock, not one per block state. A node's fan
+leaves are a model by their size, and its side branches another, the same whichever size the
+leaves are. An untrimmed block's stems and the leaves they keep are one model; the leaves high on a
+stem, which its seed crowds out at the last stage, are another; and each bud stage's sprigs and tips
+a third. A client bakes each model once for every turn a blockstate gives it (variants 2 and 3 are
+0 and 1 turned half round, so twice), whatever states it serves, and every model rides to every
+client in Pandorical's sync: geometry drawn into two models costs twice over in both. Anything a
+stage leaves unchanged goes in a part of its own. The pictures run's `ModelSheet` lays every part
+out in rows, to diff a change to the script against the frames from before it.
+
 Bone meal works on every piece of a plant (`HempPartBlock` is `BonemealableBlock`) and feeds the
 root's record. A client's stand-in is not a bone-mealable block, so it draws no sparkles; the server
 sends them.
