@@ -3,13 +3,14 @@
 	"id": "hemp-craft-gametest",
 	"version": "1.0.0",
 	"name": "Hemp Craft game tests",
-	"description": "The pictures for the readme and the mod page.",
+	"description": "The pictures for the readme and the mod page, and a sheet of every model to check the model script by.",
 	"license": "MIT",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
 			"justfatlard.hemp_craft.gametest.SmokeTest",
-			"justfatlard.hemp_craft.gametest.Showcase"
+			"justfatlard.hemp_craft.gametest.Showcase",
+			"justfatlard.hemp_craft.gametest.ModelSheet"
 		]
 	},
 	"depends": {
