@@ -338,30 +338,44 @@ def reach_out(at, length, elevation, yaw, curl):
 
 def node_part(strain, j, size, thickness, variant):
     """One node: its pair of fan leaves, grown bigger the older the block, and a side branch from
-    each leaf's axil carrying small leaves of its own and a growing tip."""
+    each leaf's axil carrying small leaves of its own and a growing tip. Returned apart, as
+    (leaves, branches), for they are separate models: see node_leaves_part and node_branch_part."""
     rng = random.Random(hash_of("node", strain, j, size, thickness, variant))
     traits = TRAITS[strain]
     height = traits["nodes"][j]
-    elements = []
+    leaves, branches = [], []
     if size:
         heading = node_heading(strain, j, variant)
         length = LEAF_LENGTH[size] * traits["reach"] * (1 + 0.12 * thickness)
         for side in (0, 180):
-            fan(elements, (8, height, 8), heading + side + rng.uniform(-10, 10), length,
+            fan(leaves, (8, height, 8), heading + side + rng.uniform(-10, 10), length,
                 traits["blades"][size - 1], strain, rng)
     for branch in laterals(strain, j, thickness, variant):
         joints = branch["joints"]
         for step in range(3):
             elevation = min(82, branch["elevation"] + LATERAL[strain]["curl"] * step)
-            elements.append(rod(joints[step], -elevation, branch["yaw"], branch["length"] / 3 + 0.3,
+            branches.append(rod(joints[step], -elevation, branch["yaw"], branch["length"] / 3 + 0.3,
                                 branch["width"]))
         leaf = 3.0 + 0.6 * thickness
         for joint, turn_off in ((1, 90), (2, 0)):
             for side in (turn_off, turn_off - 180):
-                fan(elements, joints[joint], branch["yaw"] + side, leaf * traits["reach"] * (1.1 - 0.2 * (joint - 1)),
+                fan(branches, joints[joint], branch["yaw"] + side, leaf * traits["reach"] * (1.1 - 0.2 * (joint - 1)),
                     traits["blades"][0], strain, rng)
-        crown(elements, joints[3], strain, rng, scale=0.45 + 0.1 * thickness)
-    return elements
+        crown(branches, joints[3], strain, rng, scale=0.45 + 0.1 * thickness)
+    return leaves, branches
+
+
+def node_leaves_part(strain, j, size, thickness, variant):
+    """A node's pair of fan leaves alone, young or grown."""
+    return node_part(strain, j, size, thickness, variant)[0]
+
+
+def node_branch_part(strain, j, thickness, variant):
+    """A node's side branches alone. They do not change as the fan leaves beside them grow, so
+    one model serves every leaf size: the branches a node with grown leaves draws, which is how a
+    plant is mostly seen. Drawn in the leaves' models, as they once were, they cost the client
+    their quads three times over."""
+    return node_part(strain, j, 2, thickness, variant)[1]
 
 
 def node_buds_part(strain, j, thickness, stage, variant):
@@ -502,11 +516,17 @@ def lanky_part(strain, stage, buds, lower, variant):
     small pods up the top of each stem and a seed spike at each tip, more of them and riper as the
     days go on. The lower block reaches from the ground; the upper carries each stem on from where
     it left the lower, so the two meet. A lower block that is full goes on above and draws no tips
-    but a spent stem's."""
+    but a spent stem's.
+
+    Returned in three parts, which are separate models (see lanky_models): the stems themselves
+    and the leaves that stay on them whatever the bud stage ("stems"), the leaves high on a stem
+    that its seed crowds out at the last stage ("high"), and the sprigs and tips of this bud stage
+    ("seed"). The random draws are made in the same order whichever parts are kept, so each part
+    is what the whole model drew at that stage."""
     rng = random.Random(hash_of("lanky", strain, stage, buds, lower, variant))
     traits = TRAITS[strain]
     lanky = LANKY[strain]
-    elements = []
+    parts = {"stems": [], "high": [], "seed": []}
     fill = (stage + 1) * 4
     base = 0 if lower else 16
     for i, stem in enumerate(lanky_layout(strain, variant)):
@@ -529,13 +549,15 @@ def lanky_part(strain, stage, buds, lower, variant):
             (ax, az), (bx, bz) = at(y), at(y1)
             cx, cz = (ax + bx) / 2, (az + bz) / 2
             w = lanky["width"] / 2
-            elements.append(box(cx - w, y, cz - w, cx + w, y1, cz + w, stalk_side(y, y1)))
+            parts["stems"].append(box(cx - w, y, cz - w, cx + w, y1, cz + w, stalk_side(y, y1)))
             y = y1
         node = 2.5 + stem["phase"]
         whole = end if lower else end + 16
         # Gone to seed, the seed heads crowd the top of the stem out of leaves.
-        leafless = end - SEED_SPAN[3] if buds == 3 and tip else end
+        bare = end - SEED_SPAN[3] if tip else end
+        leafless = bare if buds == 3 else end
         while node < min(end - 1.5, leafless):
+            elements = parts["stems"] if node < bare else parts["high"]
             x, z = at(node)
             heading = 90 * int(node / lanky["node"]) + 30 * i
             # Pairs low on the stem, one leaf a node higher up, smaller toward the tip.
@@ -549,6 +571,7 @@ def lanky_part(strain, stage, buds, lower, variant):
                 dx, dy, dz = turn((0, 0, 2.4), -48, heading + 90)
                 leaf(elements, (x + dx, node + 0.3 + dy, z + dz), heading + 90, 2.2, 3, strain, rng)
             node += lanky["node"]
+        elements = parts["seed"]
         if buds:
             span = SEED_SPAN[buds]
             gap = (3.5, 2.8, 1.3)[buds - 1]
@@ -567,7 +590,19 @@ def lanky_part(strain, stage, buds, lower, variant):
                 seed_spike(elements, (x, end - 0.3, z), strain, buds, rng)
             else:
                 crown(elements, (x, end, z), strain, rng, scale=0.55)
-    return elements
+    return parts
+
+
+def lanky_models(strain, stage, lower, variant):
+    """An untrimmed block's models by the part of the plant they draw. The stems and the leaves
+    every stage keeps are the ones the last stage draws; the leaves high on a stem, which the
+    other stages add, are the ones the first stage draws; and each bud stage has its own sprigs
+    and tips. Before, every bud stage drew all of it again, its leaves re-dealt each time, so the
+    leaves and twigs shuffled as a plant set seed and the client baked them four times over. Now
+    they stay put, and the gone-to-seed plant that the field is mostly seen as draws exactly what
+    it did."""
+    whole = {buds: lanky_part(strain, stage, buds, lower, variant) for buds in range(4)}
+    return whole[3]["stems"], whole[0]["high"], [whole[buds]["seed"] for buds in range(4)]
 
 
 def model(elements):
@@ -608,16 +643,24 @@ def stalk_multipart():
             fills = "|".join(str(f) for f in fills_for(height))
             if not fills:
                 continue
-            for size in range(3):
+            # The fan leaves by their size, and the side branches by the taper alone, whatever
+            # size the leaves beside them are: see node_branch_part.
+            for size in range(1, 3):
                 for t in range(4):
-                    if size == 0 and t == 0:
-                        continue
                     for v in range(4):
                         parts.append({"when": {"strain": s, "fill": fills, "leaves": str(size),
                                                "thickness": str(t), "variant": str(v)},
                                       "apply": by_variant("node_%s_%d_l%d_t%d" % (s, j, size, t), v)})
-            for t in range(4):
-                for b in range(1, 4):
+            for t in range(1, 4):
+                for v in range(4):
+                    parts.append({"when": {"strain": s, "fill": fills, "thickness": str(t), "variant": str(v)},
+                                  "apply": by_variant("node_branch_%s_%d_t%d" % (s, j, t), v)})
+            for b in range(1, 4):
+                # At the tip of the taper there are no branches, and the knot at the node is the
+                # same whichever way the plant is set, so one model unturned serves all four.
+                parts.append({"when": {"strain": s, "fill": fills, "thickness": "0", "buds": str(b)},
+                              "apply": ref("node_buds_%s_%d_t0_b%d" % (s, j, b))})
+                for t in range(1, 4):
                     for v in range(4):
                         parts.append({"when": {"strain": s, "fill": fills, "thickness": str(t),
                                                "buds": str(b), "variant": str(v)},
@@ -637,28 +680,49 @@ def crop_multipart():
             for v in range(4):
                 parts.append({"when": {"strain": s, "form": "cluster", "stage": str(stage), "variant": str(v)},
                               "apply": by_variant("clump_%s_%d" % (s, stage), v)})
-                for b in range(4):
-                    parts.append({"when": {"strain": s, "form": "lanky", "stage": str(stage), "buds": str(b),
-                                           "variant": str(v)},
-                                  "apply": by_variant("lanky_%s_%d_b%d" % (s, stage, b), v)})
+                parts.extend(lanky_entries("lanky", s, stage, v, {"form": "lanky"}))
     return {"multipart": parts}
+
+
+# The models main has written. A part with nothing in it is not written, and an untrimmed block
+# has a few: high leaves where its seed would crowd out none, or sprigs and tips where every stem
+# goes on into the block above.
+WRITTEN = set()
+
+
+def applied(name, variant):
+    """by_variant, or nothing when that model drew nothing and was never written."""
+    return [by_variant(name, variant)] if (name, variant % 2) in WRITTEN else []
+
+
+def lanky_entries(prefix, strain, stage, variant, when):
+    """An untrimmed block's parts (see lanky_models): its stems at every bud stage, the high leaves
+    until the last, and the sprigs and tips of its own stage."""
+    base = dict(when, strain=strain, stage=str(stage), variant=str(variant))
+    name = "%s_%s_%d" % (prefix, strain, stage)
+    out = [{"when": base, "apply": model} for model in applied(name, variant)]
+    out += [{"when": dict(base, buds="0|1|2"), "apply": model}
+            for model in applied("%s_leaves_%s_%d" % (prefix, strain, stage), variant)]
+    for b in range(4):
+        out += [{"when": dict(base, buds=str(b)), "apply": model}
+                for model in applied("%s_seed_%s_%d_b%d" % (prefix, strain, stage, b), variant)]
+    return out
 
 
 def stems_multipart():
     parts = []
     for s in STRAINS:
         for stage in range(4):
-            for b in range(4):
-                for v in range(4):
-                    parts.append({"when": {"strain": s, "stage": str(stage), "buds": str(b), "variant": str(v)},
-                                  "apply": by_variant("stems_%s_%d_b%d" % (s, stage, b), v)})
+            for v in range(4):
+                parts.extend(lanky_entries("stems", s, stage, v, {}))
     return {"multipart": parts}
 
 
 def wild_multipart():
     """Wild hemp is a full lower block of a lanky plant gone to seed; its stems stand on it."""
-    return {"multipart": [{"when": {"strain": s, "variant": str(v)}, "apply": by_variant("lanky_%s_3_b3" % s, v)}
-                          for s in STRAINS for v in range(4)]}
+    return {"multipart": [{"when": {"strain": s, "variant": str(v)}, "apply": model}
+                          for s in STRAINS for v in range(4) for name in ("lanky_%s_3", "lanky_seed_%s_3_b3")
+                          for model in applied(name % s, v)]}
 
 
 # A joint's looks as it burns, and the share of its durability used before each takes over.
@@ -850,6 +914,9 @@ def main():
 
     def emit(name, parts):
         nonlocal count, elements
+        if not parts:
+            return
+        WRITTEN.add((name[:-3], int(name[-1])) if name[-3:-1] == "_v" else (name, 0))
         write("models/block/%s.json" % name, model(parts))
         count += 1
         elements += len(parts)
@@ -861,12 +928,16 @@ def main():
     for s in STRAINS:
         for j in range(len(TRAITS[s]["nodes"])):
             for t in range(4):
+                for b in range(1, 4):
+                    if t == 0:
+                        emit("node_buds_%s_%d_t0_b%d" % (s, j, b), node_buds_part(s, j, 0, b, 0))
                 for v in range(2):
-                    for size in range(3):
-                        if size or t:
-                            emit("node_%s_%d_l%d_t%d_v%d" % (s, j, size, t, v), node_part(s, j, size, t, v))
-                    for b in range(1, 4):
-                        emit("node_buds_%s_%d_t%d_b%d_v%d" % (s, j, t, b, v), node_buds_part(s, j, t, b, v))
+                    for size in range(1, 3):
+                        emit("node_%s_%d_l%d_t%d_v%d" % (s, j, size, t, v), node_leaves_part(s, j, size, t, v))
+                    if t:
+                        emit("node_branch_%s_%d_t%d_v%d" % (s, j, t, v), node_branch_part(s, j, t, v))
+                        for b in range(1, 4):
+                            emit("node_buds_%s_%d_t%d_b%d_v%d" % (s, j, t, b, v), node_buds_part(s, j, t, b, v))
         for f in range(1, 4):
             emit("apex_%s_f%d" % (s, f), apex_part(s, f))
             for b in range(1, 4):
@@ -874,9 +945,13 @@ def main():
         for stage in range(4):
             for v in range(2):
                 emit("clump_%s_%d_v%d" % (s, stage, v), clump_part(s, stage, v))
-                for b in range(4):
-                    emit("lanky_%s_%d_b%d_v%d" % (s, stage, b, v), lanky_part(s, stage, b, True, v))
-                    emit("stems_%s_%d_b%d_v%d" % (s, stage, b, v), lanky_part(s, stage, b, False, v))
+                for prefix, lower in (("lanky", True), ("stems", False)):
+                    name = "%s_%s_%d" % (prefix, s, stage)
+                    stems, high, seeds = lanky_models(s, stage, lower, v)
+                    emit("%s_v%d" % (name, v), stems)
+                    emit("%s_leaves_%s_%d_v%d" % (prefix, s, stage, v), high)
+                    for b, seed in enumerate(seeds):
+                        emit("%s_seed_%s_%d_b%d_v%d" % (prefix, s, stage, b, v), seed)
 
     stalk = stalk_multipart()
     write("blockstates/hemp_root.json", stalk)
