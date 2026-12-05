@@ -96,7 +96,9 @@ rule. That is 1296 states a colour but 256 distinct
 shapes, and Pandorical sends shapes by distinct shape, so the states cost next to nothing to sync. Hitboxes can't turn, so a corner arm's shape is a
 staircase of boxes; Pandorical sends the server's shapes to the client, so both agree. A corner
 neighbour gets no shape update when a block changes, so placing or removing hempcrete tells its four
-corners itself. The script clears `models/block` before writing; `rope.json` is drawn by hand and
+corners itself. Every colour is the same shapes, so they are written once, as `hempcrete_` models
+with no texture of their own, and each colour's models only name one as their parent and give it
+the colour. The script clears `models/block` before writing; `rope.json` is drawn by hand and
 listed in `HANDMADE` so it survives.
 
 `generate_textures.py` draws the 32x32 sheet those parts are cut from, and owns its layout, which the
