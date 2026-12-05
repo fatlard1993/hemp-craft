@@ -224,16 +224,37 @@ def crown(elements, at, strain, rng, scale=1.0):
                           region("leaflet_" + strain), region("under_" + strain)))
 
 
+# Strains whose buds are drawn without gaps (generate_textures.buds draws sativa's airy, with holes
+# through them), so a bud set on top of another hides the top of the one below.
+SOLID_BUDS = ("indica", "hybrid")
+
+
+def bury_tops(stack, strain):
+    """Drop the top of each box in a stack of buds that the box above it covers: nobody can see a
+    face that lies wholly under a solid box. Sativa's airy buds are left alone, as their gaps
+    would show the top through them."""
+    if strain not in SOLID_BUDS:
+        return stack
+    for lower, upper in zip(stack, stack[1:]):
+        (x0, _, z0), (x1, y1, z1) = lower["from"], lower["to"]
+        (ux0, uy0, uz0), (ux1, uy1, uz1) = upper["from"], upper["to"]
+        if uy0 <= y1 < uy1 and ux0 <= x0 and uz0 <= z0 and ux1 >= x1 and uz1 >= z1:
+            lower["faces"].pop("up", None)
+    return stack
+
+
 def spire(elements, at, strain, stage, rng):
     """A flowering top: a tapering stack of buds, small while they set, and sugar leaves poking
     out between them."""
     x, y, z = at
     scale = (0.5, 0.8, 1.0)[stage - 1]
     buds = region("buds_" + strain)
+    stack = []
     for half, height in TRAITS[strain]["spire"]:
         half, height = half * scale, height * scale
-        elements.append(box(x - half, y, z - half, x + half, y + height, z + half, buds, buds))
+        stack.append(box(x - half, y, z - half, x + half, y + height, z + half, buds, buds))
         y += height
+    elements.extend(bury_tops(stack, strain))
     for i in range(3):
         h = at[1] + (y - at[1]) * (0.3 + 0.25 * i)
         elements.append(blade((x, h, z), -55, rng.uniform(0, 360), 1.6 + 0.6 * scale, 0.7,
@@ -398,10 +419,12 @@ def tip_buds(elements, at, strain, stage, size, rng):
     x, y, z = at
     buds = region("buds_" + strain)
     scale = (0.5, 0.8, 1.0)[stage - 1] * size
+    stack = []
     for half, height in TRAITS[strain]["spire"][:3]:
         half, height = half * scale, height * scale
-        elements.append(box(x - half, y, z - half, x + half, y + height, z + half, buds, buds))
+        stack.append(box(x - half, y, z - half, x + half, y + height, z + half, buds, buds))
         y += height
+    elements.extend(bury_tops(stack, strain))
     elements.append(blade(at, -60, rng.uniform(0, 360), 1.4 + scale, 0.6,
                           region("leaflet_" + strain), region("under_" + strain)))
 
