@@ -3,6 +3,9 @@
 		"Hemp as a fibre crop you grow, shape and breed: indica, sativa and the hybrid of the two, sown on farmland and cut for the fibre that makes rope, string and paper."
 	],
 	"versions": {
+		"1.1.10": [
+			"The demo's guide is Roper as a villager, where npcd is installed."
+		],
 		"1.1.9": [
 			"A plant's side branches stay the same as its fan leaves grow, and an untrimmed plant's leaves and twigs stay put as it sets seed: each is drawn once and shared, so the plant's models are a third smaller and a client bakes a third fewer quads.",
 			"The tops of indica and hybrid buds hidden under the bud above them are no longer drawn.",
