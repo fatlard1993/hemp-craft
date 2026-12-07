@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Roper", "disguise": "minecraft:villager" },
     "name": "Hemp Craft",
     "icon": "hemp-craft-justfatlard:hemp",
     "about": [
