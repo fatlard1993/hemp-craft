@@ -19,13 +19,13 @@ import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * The plant's blocks, its record, the seeds of each strain, and the harvest.
  *
@@ -51,7 +51,7 @@ public final class Hemp {
 			.noCollision()
 			.noOcclusion()
 			.strength(0.4F)
-			.sound(SoundType.WOOL)
+			.sound(BlockSoundSets.WOOL)
 			.ignitedByLava()
 			.pushReaction(PushReaction.POPPED)
 			.noLootTable()
@@ -119,7 +119,7 @@ public final class Hemp {
 			.noCollision()
 			.noOcclusion()
 			.instabreak()
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.pushReaction(PushReaction.POPPED)
 			.setId(blockKey(name));
 		if (!drops) properties = properties.noLootTable();
