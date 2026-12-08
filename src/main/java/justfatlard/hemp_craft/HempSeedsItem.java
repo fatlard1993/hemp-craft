@@ -1,7 +1,6 @@
 package justfatlard.hemp_craft;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -9,7 +8,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -40,14 +39,15 @@ public class HempSeedsItem extends BlockItem {
 		InteractionResult result = super.place(context);
 		if (result.consumesAction() && context.getPlayer() instanceof ServerPlayer player) {
 			BlockPos pos = context.getClickedPos();
-			SoundType sound = context.getLevel().getBlockState(pos).getSoundType();
-			player.connection.send(new ClientboundSoundPacket(
-				BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound.getPlaceSound()),
+			BlockSoundSet sound = context.getLevel().getBlockState(pos).getSounds(context.getLevel());
+			long seed = context.getLevel().getRandom().nextLong();
+			sound.placeSound().ifPresent(place -> player.connection.send(new ClientboundSoundPacket(
+				place,
 				SoundSource.BLOCKS,
 				pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-				(sound.getVolume() + 1.0F) / 2.0F,
-				sound.getPitch() * 0.8F,
-				context.getLevel().getRandom().nextLong()));
+				(sound.volume() + 1.0F) / 2.0F,
+				sound.pitch() * 0.8F,
+				seed)));
 		}
 		return result;
 	}

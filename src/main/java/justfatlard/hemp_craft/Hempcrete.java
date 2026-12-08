@@ -18,10 +18,10 @@ import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 /**
  * Hempcrete: hemp bound with clay and cast into a thin wall, which joins the hempcrete beside it
  * straight on or corner to corner (see {@link HempcreteBlock}).
@@ -40,7 +40,7 @@ public final class Hempcrete {
 
 	/** One per dye, in the order the dyes are listed. Each stands in as its dye's wool. */
 	public static final List<Block> DYED = Arrays.stream(DyeColor.values())
-		.map(dye -> wall(dye.getSerializedName() + "_hemp_paneling", dye.getMapColor(), dye.getSerializedName()))
+		.map(dye -> wall(dye.getSerializedName() + "_hemp_paneling", MapColor.DYE_TO_DEFAULT_COLOR.pick(dye), dye.getSerializedName()))
 		.toList();
 
 	private Hempcrete() {}
@@ -69,7 +69,7 @@ public final class Hempcrete {
 		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, new HempcreteBlock(BlockBehaviour.Properties.of()
 			.mapColor(colour)
 			.strength(1.0F)
-			.sound(SoundType.WOOL)
+			.sound(BlockSoundSets.WOOL)
 			.setId(blockKey)));
 		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties()
 			.setId(itemKey)
