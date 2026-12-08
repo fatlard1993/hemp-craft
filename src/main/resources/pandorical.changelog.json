@@ -3,6 +3,9 @@
 		"Hemp as a fibre crop you grow, shape and breed: indica, sativa and the hybrid of the two, sown on farmland and cut for the fibre that makes rope, string and paper."
 	],
 	"versions": {
+		"1.1.11": [
+			"The short description names the three strains and what the fibre makes."
+		],
 		"1.1.10": [
 			"The demo's guide is Roper as a villager, where npcd is installed."
 		],
