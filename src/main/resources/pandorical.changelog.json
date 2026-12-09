@@ -3,6 +3,9 @@
 		"Hemp as a fibre crop you grow, shape and breed: indica, sativa and the hybrid of the two, sown on farmland and cut for the fibre that makes rope, string and paper."
 	],
 	"versions": {
+		"1.1.12": [
+			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
+		],
 		"1.1.11": [
 			"The short description names the three strains and what the fibre makes."
 		],
