@@ -1,0 +1,23 @@
+{
+  "sound": "minecraft:block.campfire.crackle",
+  "volume": 0.3,
+  "pitch": [1.7, 1.9],
+  "layers": [
+    { "sound": "minecraft:block.campfire.crackle" },
+    {
+      "sound": "minecraft:item.elytra.flying",
+      "volume": 0.35,
+      "pitch": 2.2,
+      "start": 0.4,
+      "length": 0.8,
+      "attack": 0.35,
+      "release": 0.35,
+      "treble": 0.35
+    }
+  ],
+  "pattern": [
+    { "delay": 0 },
+    { "delay": 6, "pitch": 1.08, "volume": 0.7 }
+  ],
+  "subtitle": "subtitles.hemp-craft-justfatlard.draw"
+}

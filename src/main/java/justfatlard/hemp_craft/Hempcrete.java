@@ -35,12 +35,12 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
  */
 public final class Hempcrete {
 
-	/** Undyed: the pale clay of the binder. Its client stand-in is white wool. */
-	public static final Block PLAIN = wall("hemp_paneling", MapColor.QUARTZ, "white");
+	/** Undyed: the pale clay of the binder. */
+	public static final Block PLAIN = wall("hemp_paneling", MapColor.QUARTZ);
 
-	/** One per dye, in the order the dyes are listed. Each stands in as its dye's wool. */
+	/** One per dye, in the order the dyes are listed. */
 	public static final List<Block> DYED = Arrays.stream(DyeColor.values())
-		.map(dye -> wall(dye.getSerializedName() + "_hemp_paneling", MapColor.DYE_TO_DEFAULT_COLOR.pick(dye), dye.getSerializedName()))
+		.map(dye -> wall(dye.getSerializedName() + "_hemp_paneling", MapColor.DYE_TO_DEFAULT_COLOR.pick(dye)))
 		.toList();
 
 	private Hempcrete() {}
@@ -59,24 +59,24 @@ public final class Hempcrete {
 
 	/**
 	 * A wall and its item, under one id: the item is meant to place the block, the way rope's
-	 * does. The stand-in is the wool of the same colour, so a client without the mod sees the
-	 * colour and nothing else of it.
+	 * does. It sounds of cast clay, as mud bricks do, and stands in as mud bricks for it: the
+	 * stand-in is what its own player hears stepping on and breaking it. Its colour is its model's.
 	 */
-	private static Block wall(String name, MapColor colour, String standIn) {
+	private static Block wall(String name, MapColor colour) {
 		ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, Main.id(name));
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Main.id(name));
 
 		Block block = Registry.register(BuiltInRegistries.BLOCK, blockKey, new HempcreteBlock(BlockBehaviour.Properties.of()
 			.mapColor(colour)
 			.strength(1.0F)
-			.sound(BlockSoundSets.WOOL)
+			.sound(BlockSoundSets.MUD_BRICKS)
 			.setId(blockKey)));
 		Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, new Item.Properties()
 			.setId(itemKey)
 			.useBlockDescriptionPrefix()));
 
 		PandoricalApi.content().registerBlock(Main.MOD_ID + ":" + name, new BlockRegistration()
-			.baseBlock("minecraft:" + standIn + "_wool")
+			.baseBlock("minecraft:mud_bricks")
 			.strength(1.0F));
 		PandoricalApi.content().registerItem(Main.MOD_ID + ":" + name, new ItemRegistration()
 			.model(Main.MOD_ID + ":block/" + name + "_inventory"));

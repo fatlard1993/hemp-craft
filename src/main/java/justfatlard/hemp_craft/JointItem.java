@@ -6,6 +6,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -43,6 +45,11 @@ import net.minecraft.world.phys.Vec3;
  */
 public class JointItem extends Item {
 
+	/**
+	 * The ember crackling and the soft pull of air as a puff is drawn, composed on a Pandorical
+	 * client (assets/.../composed/draw.json); a breeze's inhale would say a breeze was near.
+	 */
+	private static final SoundEvent DRAW = SoundEvent.createVariableRangeEvent(Identifier.fromNamespaceAndPath(Main.MOD_ID, "draw"));
 	/** Ticks one puff lasts before the smoke comes back out. */
 	static final int PUFF_TICKS = 40;
 	/**
@@ -102,7 +109,7 @@ public class JointItem extends Item {
 		if (!(level instanceof ServerLevel server)) return;
 		int used = getUseDuration(stack, entity) - remaining;
 		if (used == 1) {
-			server.playSound(null, entity.blockPosition(), SoundEvents.BREEZE_INHALE, SoundSource.PLAYERS, 0.25F, 1.6F);
+			server.playSound(null, entity.blockPosition(), DRAW, SoundSource.PLAYERS, 1.0F, 1.0F);
 		}
 		if (used >= PUFF_SETTLED_TICKS && used % 2 == 0) {
 			boolean rightHand = (entity.getUsedItemHand() == InteractionHand.MAIN_HAND) == (entity.getMainArm() == HumanoidArm.RIGHT);

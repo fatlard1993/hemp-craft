@@ -10,7 +10,8 @@
 		"fabric-client-gametest": [
 			"justfatlard.hemp_craft.gametest.SmokeTest",
 			"justfatlard.hemp_craft.gametest.Showcase",
-			"justfatlard.hemp_craft.gametest.ModelSheet"
+			"justfatlard.hemp_craft.gametest.ModelSheet",
+			"justfatlard.hemp_craft.gametest.HempcreteSoundsOfClay"
 		]
 	},
 	"depends": {
