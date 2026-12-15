@@ -33,7 +33,7 @@ Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, c
 - So a plant kept lit at night never flowers. It goes on growing on its light alone: steadily for the first ten days' worth, then slower and slower, as big as you have the patience for. Lamps on a daylight sensor let you choose when it flips.
 - A lamp on a fast timer makes a cycle every couple of minutes. That forces a plant into flower while it is still small: a quick, short plant where a natural season grows a big one.
 - Sleeping through the night counts as the night. Time the plant's chunk spent unloaded does not. A plant grows under lamps whether or not the world's day moves.
-- None of this reaches a clump left to itself. A crop counts no cycles and waits on no night: it runs on its days of light and goes to seed on its own time, under a lamp all night or out in the open, however the field is lit. It still wants light to grow by - nothing grows in the dark - it simply never waits for the dark. Timing the nights is the business of a plant somebody raised.
+- None of this reaches a clump left to itself. A crop counts no cycles and waits on no night: it runs on its days of light and goes to seed on its own time, under a lamp all night or out in the open, however the field is lit. It still wants light to grow by, as nothing grows in the dark; it simply never waits for the dark. Timing the nights is the business of a plant somebody raised.
 
 **Flowering.** The first day and a half the plant stretches, sativa most of all. Then buds set, small and spiky, and form and fill out over the rest of the five days while the plant keeps growing slowly. Late in flower it drops its lowest leaves.
 
@@ -55,7 +55,7 @@ Break a plant's root, the block on the farmland, to harvest all of it. What it g
 
 A plant that flowers within twelve blocks of another strain in flower at the same time catches its pollen, and half the seed it drops is hybrid: an indica beside a sativa, or either beside a hybrid. Hybrid seed breeds hybrid, whatever it grew beside.
 
-With [useful-hoe](https://github.com/fatlard1993/useful-hoe) installed, a hoe sweeps a field the same way a hand does, root and all: it takes the plants that are done, ripe or gone to seed, and passes over the ones still growing - a clump at its most fibre among them, which is yours to judge and cut yourself.
+With [useful-hoe](https://github.com/fatlard1993/useful-hoe) installed, a hoe sweeps a field the same way a hand does, root and all: it takes the plants that are done, ripe or gone to seed, and passes over the ones still growing: a clump at its most fibre among them, which is yours to judge and cut yourself.
 
 Hemp seeds feed chickens and parrots, and seeds and hemp both go in a composter.
 
