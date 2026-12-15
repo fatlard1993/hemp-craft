@@ -1,6 +1,6 @@
 # Hemp Craft
 
-A Minecraft Fabric mod that adds hemp: a fibre crop you grow, shape and breed. Indica, sativa and the hybrid of the two, grown from seed on farmland through their own days and nights, and cut for the fibre that makes rope, string and paper.
+Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, cut for rope, string and paper.
 
 ## Screenshots
 
@@ -83,18 +83,20 @@ The paper square and the packed mud fit the inventory's own crafting grid; the r
 
 **Hempcrete** is hemp bound with clay and cast into a thin wall, a pale clay flecked with chips of hurd. It is thinner than a stone wall and runs like a pane, joining the hempcrete and the solid blocks beside it, standing up against the post of a wall, fence or gate, and joining corner to corner too, so a run can go diagonally. Any of the sixteen dyes takes it: craft the dye with undyed hempcrete, and dyed hempcrete keeps its colour.
 
-## Where It Grows Wild
+## For server owners
+
+### Where It Grows Wild
 
 The biomes are the tags `hemp-craft-justfatlard:grows_wild_indica` and `grows_wild_sativa`. A datapack can write `data/hemp-craft-justfatlard/tags/worldgen/biome/grows_wild_<strain>.json` to add biomes, another mod's included; with `"replace": true` its list replaces this one instead of joining it. The change applies from the next server start, in chunks generated after it.
 
-## Pandorical
+### Pandorical
 
 Hemp Craft runs server-side, and Pandorical is required: the server will not load this mod without it. Every piece of the plant and every item is mirrored into Pandorical's content registry, and their textures and models arrive through Pandorical's content sync, so a player needs Pandorical on their client to join.
 
-## Development
+### Development
 
 Installing, how a plant is modelled, and the art pipeline are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).

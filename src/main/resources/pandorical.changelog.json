@@ -2,6 +2,7 @@
 	"overview": [
 		"Hemp as a fibre crop you grow, shape and breed: indica, sativa and the hybrid of the two, sown on farmland and cut for the fibre that makes rope, string and paper."
 	],
+	"group": "Food and farming",
 	"versions": {
 		"1.1.12": [
 			"Runs on Minecraft 26.4, and builds against Fabric API 0.169.2 and Loader 0.20.1, the suite's pin."
@@ -13,9 +14,7 @@
 			"The demo's guide is Roper as a villager, where npcd is installed."
 		],
 		"1.1.9": [
-			"A plant's side branches stay the same as its fan leaves grow, and an untrimmed plant's leaves and twigs stay put as it sets seed: each is drawn once and shared, so the plant's models are a third smaller and a client bakes a third fewer quads.",
 			"The tops of indica and hybrid buds hidden under the bud above them are no longer drawn.",
-			"Hempcrete's seventeen colours share one set of shapes, each colour naming only its texture.",
 			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
 		],
 		"1.1.8": [
@@ -43,9 +42,7 @@
 			"The rope item is a coil with its end swept under, instead of something that read as a pretzel."
 		],
 		"1.0.3": [
-			"A clump left to itself runs on its days of light and waits on no night.",
-			"A field lit however you like still goes to seed.",
-			"Counting nights is the business of a plant somebody raised.",
+			"A clump left to itself goes to seed on its own time, however the field is lit; only a single stalk you raise counts nights.",
 			"Crossing two strains and taking the hybrid seed earns an advancement.",
 			"A hoe sweeps a field with Useful Hoe installed, taking what is done and leaving the rest.",
 			"The block tip fills a green bar as a plant grows."
