@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/hemp-craft"
+    "sources": "https://github.com/fatlard1993/hemp-craft",
+    "issues": "https://github.com/fatlard1993/hemp-craft/issues"
   },
   "license": "MIT",
   "icon": "assets/hemp-craft-justfatlard/icon.png",
