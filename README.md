@@ -1,6 +1,6 @@
 # Hemp Craft
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/hemp-craft"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/hemp-craft"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, cut for rope, string and paper.
 
