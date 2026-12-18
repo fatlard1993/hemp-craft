@@ -4,9 +4,7 @@
 
 Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, cut for rope, string and paper.
 
-![A bed of hemp grown lanky and gone to seed, rows of it standing ready to cut](field.png)
-![Wild hemp in a patch on open grass](wild.png)
-![Hemp rope hanging from a beam at the lip of a bank, down the face to the ground](rope.png)
+![A bed of hemp grown lanky and gone to seed, rows of it standing ready to cut](screenshots/field.jpg)
 
 ## The three strains
 
@@ -19,6 +17,8 @@ Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, c
 ## Finding seed
 
 **Wild hemp** grows in patches on grass: indica in meadows, cherry groves and windswept hills and forests; sativa in plains, sunflower plains, savannas and sparse jungle. Breaking it gives two or three hemp and a seed of its strain, sometimes two.
+
+![Wild hemp in a patch on open grass](screenshots/wild.jpg)
 
 **Wandering traders** sometimes carry indica or sativa seeds (one emerald each) or a bundle of three hemp (one emerald). They sit in the trader's common pool, so not every trader has them.
 
@@ -63,7 +63,7 @@ Hemp seeds feed chickens and parrots, and seeds and hemp both go in a composter.
 
 With [block-tip](https://github.com/fatlard1993/block-tip) installed, looking at any piece of a plant names its strain and says where it is: which day it is on, which day of flowering, whether it has caught another strain's pollen, when it is at its most fibre, when it has gone to seed, and when it is ripe. The green bar along the bottom of the card fills as it grows, the way it does for wheat, and is full when the plant is ready to cut; any piece of a plant reads the same, since they are all the one plant. A plant that has gone two days without a real night says so, which is how you find the lamp keeping it from flowering.
 
-![Block-tip lines for seedlings, a growing plant, a plant held growing by a lamp, and a ripe one](img5.png)
+![Block-tip lines for seedlings, a growing plant, a plant held growing by a lamp, and a ripe one](screenshots/block-tip.jpg)
 
 ## Crafting
 
@@ -80,6 +80,8 @@ With [block-tip](https://github.com/fatlard1993/block-tip) installed, looking at
 The paper square and the packed mud fit the inventory's own crafting grid; the rest need a crafting table. They all unlock the first time you hold hemp.
 
 **Rope** hangs from whatever is above it, one thick braided cord down the middle of the block. You walk through it and you climb it, so a coil dropped down a shaft is a way back up. It hangs the way a chain does: from a solid face or from the rope above, and it comes down when its anchor does.
+
+![Hemp rope hanging from a beam at the lip of a stone bank, most of the way down its face](screenshots/rope.jpg)
 
 **Hempcrete** is hemp bound with clay and cast into a thin wall, a pale clay flecked with chips of hurd. It is thinner than a stone wall and runs like a pane, joining the hempcrete and the solid blocks beside it, standing up against the post of a wall, fence or gate, and joining corner to corner too, so a run can go diagonally. Any of the sixteen dyes takes it: craft the dye with undyed hempcrete, and dyed hempcrete keeps its colour.
 
