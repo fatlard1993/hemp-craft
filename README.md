@@ -4,13 +4,11 @@
 
 Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, cut for rope, string and paper.
 
-## Screenshots
-
 ![A bed of hemp grown lanky and gone to seed, rows of it standing ready to cut](field.png)
 ![Wild hemp in a patch on open grass](wild.png)
 ![Hemp rope hanging from a beam at the lip of a bank, down the face to the ground](rope.png)
 
-## The Three Strains
+## The three strains
 
 **Indica** is short and bushy. Its nodes crowd close, its branches spread wide, its leaves are broad and dark, and its buds dense.
 
@@ -18,13 +16,13 @@ Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, c
 
 **Hybrid** sits between them. It first comes of indica and sativa flowering together; after that, any plant crossed with it gives hybrid seed too.
 
-## Finding Seed
+## Finding seed
 
 **Wild hemp** grows in patches on grass: indica in meadows, cherry groves and windswept hills and forests; sativa in plains, sunflower plains, savannas and sparse jungle. Breaking it gives two or three hemp and a seed of its strain, sometimes two.
 
 **Wandering traders** sometimes carry indica or sativa seeds (one emerald each) or a bundle of three hemp (one emerald). They sit in the trader's common pool, so not every trader has them.
 
-## Growing It
+## Growing it
 
 **Planting.** Seeds on farmland come up as a clump of seedlings. Left to itself, a clump grows lanky, the way hemp grows wild: a tangle of thin stems in its strain's manner (indica's low and crowded, sativa's tall and whippy, two blocks high) that flowers small and seedy, in sprigs of pods up the tops of its stems. At the last stage the pods explode into growth.
 
@@ -35,7 +33,7 @@ Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, c
 - So a plant kept lit at night never flowers. It goes on growing on its light alone: steadily for the first ten days' worth, then slower and slower, as big as you have the patience for. Lamps on a daylight sensor let you choose when it flips.
 - A lamp on a fast timer makes a cycle every couple of minutes. That forces a plant into flower while it is still small: a quick, short plant where a natural season grows a big one.
 - Sleeping through the night counts as the night. Time the plant's chunk spent unloaded does not. A plant grows under lamps whether or not the world's day moves.
-- None of this reaches a clump left to itself. A crop counts no cycles and waits on no night: it runs on its days of light and goes to seed on its own time, under a lamp all night or out in the open, however the field is lit. It still wants light to grow by, as nothing grows in the dark; it simply never waits for the dark. Timing the nights is the business of a plant somebody raised.
+- None of this reaches a clump left to itself. A crop counts no cycles and waits on no night: it runs on its days of light and goes to seed on its own time, under a lamp all night or out in the open, however the field is lit. It still wants light to grow by; it simply never waits for the dark. Timing the nights is the business of a plant somebody raised.
 
 **Flowering.** The first day and a half the plant stretches, sativa most of all. Then buds set, small and spiky, and form and fill out over the rest of the five days while the plant keeps growing slowly. Late in flower it drops its lowest leaves.
 
@@ -45,7 +43,7 @@ Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, c
 
 **Bone meal.** Use it on any part of a plant to hurry it along: a day's growth while it is growing, a day of flowering once it flowers. It never flips a plant into flower; only nights do that. A ripe plant, or a clump gone to seed, takes no more.
 
-## Harvest and Breeding
+## Harvest and breeding
 
 Break a plant's root, the block on the farmland, to harvest all of it. What it gives depends on how it was grown.
 
@@ -57,7 +55,7 @@ Break a plant's root, the block on the farmland, to harvest all of it. What it g
 
 A plant that flowers within twelve blocks of another strain in flower at the same time catches its pollen, and half the seed it drops is hybrid: an indica beside a sativa, or either beside a hybrid. Hybrid seed breeds hybrid, whatever it grew beside.
 
-With [useful-hoe](https://github.com/fatlard1993/useful-hoe) installed, a hoe sweeps a field the same way a hand does, root and all: it takes the plants that are done, ripe or gone to seed, and passes over the ones still growing: a clump at its most fibre among them, which is yours to judge and cut yourself.
+With [useful-hoe](https://github.com/fatlard1993/useful-hoe) installed, a hoe sweeps a field the same way a hand does, root and all: it takes the plants that are done, ripe or gone to seed, and passes over the ones still growing, a clump at its most fibre among them, which is yours to judge and cut yourself.
 
 Hemp seeds feed chickens and parrots, and seeds and hemp both go in a composter.
 
@@ -87,13 +85,13 @@ The paper square and the packed mud fit the inventory's own crafting grid; the r
 
 ## For server owners
 
-### Where It Grows Wild
+### Where it grows wild
 
 The biomes are the tags `hemp-craft-justfatlard:grows_wild_indica` and `grows_wild_sativa`. A datapack can write `data/hemp-craft-justfatlard/tags/worldgen/biome/grows_wild_<strain>.json` to add biomes, another mod's included; with `"replace": true` its list replaces this one instead of joining it. The change applies from the next server start, in chunks generated after it.
 
 ### Pandorical
 
-Hemp Craft runs server-side, and Pandorical is required: the server will not load this mod without it. Every piece of the plant and every item is mirrored into Pandorical's content registry, and their textures and models arrive through Pandorical's content sync, so a player needs Pandorical on their client to join.
+Hemp Craft runs server-side with [Fabric API](https://modrinth.com/mod/fabric-api), and [Pandorical](https://github.com/fatlard1993/pandorical) is required: the server will not load this mod without it. Every piece of the plant and every item is mirrored into Pandorical's content registry, and their textures and models arrive through Pandorical's content sync, so a player needs Pandorical on their client to join.
 
 ### Development
 
