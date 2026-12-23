@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:gift",
+  "pools": [
+    {
+      "rolls": 1,
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.08
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "hemp-craft-justfatlard:indica_seeds",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hemp-craft-justfatlard:sativa_seeds",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "hemp-craft-justfatlard:hybrid_seeds"
+        }
+      ]
+    }
+  ]
+}

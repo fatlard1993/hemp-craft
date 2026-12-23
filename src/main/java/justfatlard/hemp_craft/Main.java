@@ -40,6 +40,7 @@ public class Main implements ModInitializer {
 	public void onInitialize() {
 		Hemp.register();
 		Hempcrete.register();
+		Finds.register();
 
 		// Every piece is a berry bush to the client: walked through, gone at a touch. Not wheat,
 		// whose map colour is worked out from its age: a stand-in built on wheat's settings with no

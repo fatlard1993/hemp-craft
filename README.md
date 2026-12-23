@@ -22,6 +22,8 @@ Hemp, a fibre crop you grow, shape and breed: indica, sativa and their hybrid, c
 
 **Wandering traders** sometimes carry indica or sativa seeds (one emerald each) or a bundle of three hemp (one emerald). They sit in the trader's common pool, so not every trader has them.
 
+**Sniffers** dig up a hemp seed besides what they were digging for, about one dig in twelve: indica or sativa mostly, hybrid the least often.
+
 ## Growing it
 
 **Planting.** Seeds on farmland come up as a clump of seedlings. Left to itself, a clump grows lanky, the way hemp grows wild: a tangle of thin stems in its strain's manner (indica's low and crowded, sativa's tall and whippy, two blocks high) that flowers small and seedy, in sprigs of pods up the tops of its stems. At the last stage the pods explode into growth.
