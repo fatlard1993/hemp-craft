@@ -818,6 +818,40 @@ def brownie(pal):
     return sprite
 
 
+# How much is gone at each picture of it being eaten, as Let's Cook has its food.
+BITES = (0.25, 0.45, 0.65)
+
+
+def bitten(sprite, eaten, seed):
+    """The sprite with bites out of its top right corner, the end a held item points at the mouth:
+    scalloped with tooth marks, the new edge in shadow, and nothing left floating beside it."""
+    solid = {(x, y) for y, row in enumerate(sprite) for x, pixel in enumerate(row) if pixel[3]}
+    near, far = max(x - y for x, y in solid), min(x - y for x, y in solid)
+    cut = near - eaten * (near - far)
+    edge = sorted(p for p in solid if abs(p[0] - p[1] - cut) < 1)
+    teeth = random.Random(seed).sample(edge, max(1, len(edge) // 4))
+    left = {(x, y) for x, y in solid
+            if x - y <= cut and all((x - a) ** 2 + (y - b) ** 2 > 2.2 for a, b in teeth)}
+    beside = lambda x, y: ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1))
+    pieces = []
+    while left:
+        piece, todo = set(), [min(left)]
+        while todo:
+            p = todo.pop()
+            if p in left:
+                left.discard(p)
+                piece.add(p)
+                todo += beside(*p)
+        pieces.append(piece)
+    body = max(pieces, key=len)
+    out = [[CLEAR] * len(row) for row in sprite]
+    for x, y in body:
+        r, g, b, a = sprite[y][x]
+        bite = any(p in solid and p not in body for p in beside(x, y))
+        out[y][x] = (round(r * 0.55), round(g * 0.55), round(b * 0.55), a) if bite else (r, g, b, a)
+    return out
+
+
 def hemp_seeds(pal, strain):
     """Beetroot seeds are round, and so is hemp seed: the shape, in hemp's grey-brown; indica's
     darker, sativa's paler, hybrid's the plain coat between them."""
@@ -929,6 +963,8 @@ if __name__ == "__main__":
         for look in JOINT_LEFT:
             write_png(os.path.join(ASSETS, "textures/item/%s_%s.png" % (strain, look)), joint_item(pal, strain, look))
     write_png(os.path.join(ASSETS, "textures/item/brownie.png"), brownie(pal))
+    for stage, eaten in enumerate(BITES):
+        write_png(os.path.join(ASSETS, "textures/item/eating/brownie_%d.png" % stage), bitten(brownie(pal), eaten, stage))
     icon = scale(fan_leaf(pal), 8)
     assert len(icon) == 128 and len(icon[0]) == 128, "mod menu icons are 128x128"
     write_png(os.path.join(ASSETS, "icon.png"), icon)

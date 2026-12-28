@@ -13,7 +13,8 @@
 			"justfatlard.hemp_craft.gametest.ModelSheet",
 			"justfatlard.hemp_craft.gametest.HempcreteSoundsOfClay",
 			"justfatlard.hemp_craft.gametest.StandInsSoundAlike",
-			"justfatlard.hemp_craft.gametest.SnifferDigsSeeds"
+			"justfatlard.hemp_craft.gametest.SnifferDigsSeeds",
+			"justfatlard.hemp_craft.gametest.BrownieEaten"
 		]
 	},
 	"depends": {
